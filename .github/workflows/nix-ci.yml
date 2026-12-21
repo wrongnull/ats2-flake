@@ -1,0 +1,45 @@
+name: Nix CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  clean-build:
+    name: Clean build (x86_64-linux)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: cachix/install-nix-action@v31
+        with:
+          extra_nix_config: |
+            experimental-features = nix-command flakes
+
+      # No project cache is restored. Nix can use the standard Nixpkgs binary cache.
+      - name: Build and test both ATS2 toolchains
+        run: nix flake check --no-update-lock-file -L
+
+      - name: Smoke-test apps and development shells
+        shell: bash
+        run: |
+          for channel in stable git; do
+            nix run --no-update-lock-file ".#$channel" -- --version
+            nix develop --no-update-lock-file ".#$channel" --command bash -euc '
+              test -f "$PATSHOME/share/atspre_staload.hats"
+              command -v patscc
+              gcc --version
+            '
+          done
