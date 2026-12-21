@@ -1,0 +1,43 @@
+{
+  "nodes": {
+    "nixpkgs": {
+      "locked": {
+        "lastModified": 1794495034,
+        "narHash": "sha256-QG/HY0t5t3sfT2ozW/Ikis5Klqf0X4nfTuLvFaBpNno=",
+        "rev": "2074cc672349f14240fb7ea90d509e0b643e9dd4",
+        "type": "tarball",
+        "url": "https://releases.nixos.org/nixpkgs/nixpkgs-26.11pre1118975.2074cc672349/nixexprs.tar.zst"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://releases.nixos.org/nixpkgs/nixpkgs-26.11pre1118975.2074cc672349/nixexprs.tar.zst"
+      }
+    },
+    "postiats": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1793544153,
+        "narHash": "sha256-JHCgCJPZl5QfQm276M8X9c2ZkcF3jS1TXPRhbnurEHQ=",
+        "ref": "refs/heads/master",
+        "rev": "d073977002bec8adf3ae1e86cc60eed00a973386",
+        "revCount": 6820,
+        "type": "git",
+        "url": "https://github.com/githwxi/ATS-Postiats.git"
+      },
+      "original": {
+        "ref": "refs/heads/master",
+        "rev": "d073977002bec8adf3ae1e86cc60eed00a973386",
+        "type": "git",
+        "url": "https://github.com/githwxi/ATS-Postiats.git"
+      }
+    },
+    "root": {
+      "inputs": {
+        "nixpkgs": "nixpkgs",
+        "postiats": "postiats"
+      }
+    }
+  },
+  "root": "root",
+  "version": 7
+}
